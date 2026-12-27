@@ -165,7 +165,29 @@ footer{background:var(--coffee);color:var(--cream);padding:52px 0 30px}
 .chrono-toolbar button{background:var(--cream);color:var(--coffee);border:1px solid var(--line);padding:5px 10px;cursor:pointer}
 .chrono-dialog iframe{display:block;flex:1;width:100%;min-height:0;border:0;background:#09061d}
 </style>
-</head>
+<style>
+.arcade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}
+.game{border:1px solid var(--line);background:#ebe4d5;min-width:0}
+.game-label,.game-links{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.game-label{padding:13px 22px;justify-content:space-between;font:bold 13px var(--mono);text-transform:uppercase;letter-spacing:.1em;color:var(--coffee)}
+.reel{aspect-ratio:16/9;position:relative;background:#171427}
+.reel video,.preview{position:absolute;inset:0;width:100%;height:100%;display:block}
+.preview{padding:0;border:none;background:#171427;cursor:pointer}
+.preview[hidden]{display:none}
+.preview span{position:absolute;bottom:6%;left:4%;padding:10px 16px;background:var(--cream);color:var(--coffee);font:bold 14px var(--mono);box-shadow:3px 3px 0 var(--coffee)}
+.preview:hover span,.preview:focus-visible span{background:var(--green)}
+.game-copy{padding:24px 26px 19px}
+.game h3{font-size:clamp(2.2rem,3.6vw,3rem);letter-spacing:-.045em;margin-bottom:12px}
+.game p{font-size:15px;line-height:1.6}
+.game-links{margin:22px 0 12px;gap:16px}
+.game-links>*{margin:0;cursor:pointer;font:bold 14px var(--mono)}
+.secondary{background:none;color:var(--coffee);padding:8px 0;border:none;text-decoration:underline;text-underline-offset:4px}
+.game .game-note{font-size:12px;color:#5c4d40}
+.game details{margin-top:18px;padding-top:15px;border-top:1px solid var(--light-line)}
+.game summary{cursor:pointer;font:bold 14px var(--mono)}
+.game details p{margin-top:12px}
+@media(max-width:970px){.arcade{grid-template-columns:minmax(0,1fr)}.game-copy{padding:20px}.game-label{padding:12px 16px}}
+</style></head>
 <body id="top">
 <a class="skip" href="#about">Skip to content</a>
 <header class="site-header">
@@ -269,26 +291,35 @@ footer{background:var(--coffee);color:var(--cream);padding:52px 0 30px}
      <div class="stack" aria-label="Tech stack"><span class="tag">JavaScript (ES6+)</span><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Groq &amp; Gemini REST APIs</span><span class="tag">Service Workers</span><span class="tag">LocalStorage</span></div>
     </div>
    </article>
-   <article class="solo-card">
-    <div>
-     <p class="project-type">Featured / Solo project</p>
-     <h3>Chrono-Duel — Adaptive AI 3D Fighting Game</h3>
-     <p>Developed a tactical 3D fighting game featuring deterministic time-echo replay mechanics and a fixed 60 Hz combat simulation.</p>
-     <a class="cta" href="https://github.com/akarui-sakib/Chrono-Duel" target="_blank" rel="noopener noreferrer">[ GitHub Repository ]</a>
-     <div class="chrono-actions">
-      <button type="button" class="cta" data-chrono-mode="play">[ Live Demo ]</button>
-      <button type="button" class="cta" data-chrono-mode="ai">[ AI Demonstration ]</button>
-     </div>
-     <p class="chrono-hint">Playable on desktop with a keyboard; AI demonstration runs automatically.</p>
-    </div>
-    <div class="project-details">
-     <strong>My work</strong>
-     <p>Implemented an online first-order Markov Chain model that analyzes the player's last 30 actions and dynamically adapts opponent strategies.</p>
+<div class="arcade" id="games">
+<article class="game" id="thread-project">
+<div class="game-label"><span>01 / Pixel runner</span><span>▶ &nbsp;0:20</span></div>
+<div class="reel">
+<video playsinline controls preload="none" aria-label="Thread of Fate gameplay" poster="game-media/thread.jpg" src="game-media/thread.mp4"></video>
+<button type="button" class="preview" aria-label="Watch Thread of Fate gameplay"><img src="game-media/thread.jpg" alt=""><span>▶ &nbsp; Watch trailer</span></button>
+</div>
+<div class="game-copy"><h3>Thread of Fate</h3><p>Race across the city in 80 seconds. Swing between rooftops, dodge plasma and land five web shots to reach Gwen at the clock tower.</p>
+<div class="stack"><span class="tag">Canvas 2D</span><span class="tag">JavaScript</span><span class="tag">Web Audio</span></div>
+<div class="game-links"><a class="cta" target="_blank" rel="noopener" href="https://akarui-sakib.github.io/Thread-of-Fate/">Play game ↗</a><a class="secondary" href="https://github.com/akarui-sakib/Thread-of-Fate" target="_blank" rel="noopener">GitHub ↗</a></div>
+<p class="game-note">Mobile &amp; desktop · Unofficial Marvel fan game</p>
+<details><summary>How I built it</summary><p>Layered scrolling streets and rooftops give the pixel art depth. The obstacle generator varies each run and leaves recovery time between jumps. Touch gestures and keyboard shortcuts share the same controls.</p></details></div>
+</article>
+<article class="game" id="duel-project">
+<div class="game-label"><span>02 / 3D combat</span><span>▶ &nbsp;0:06</span></div>
+<div class="reel">
+<video playsinline controls preload="none" aria-label="Chrono-Duel gameplay" poster="game-media/duel.jpg" src="game-media/duel.mp4"></video>
+<button type="button" class="preview" aria-label="Watch Chrono-Duel gameplay"><img src="game-media/duel.jpg" alt=""><span>▶ &nbsp; Watch AI match</span></button>
+</div>
+<div class="game-copy"><h3>Chrono-Duel</h3><p>Duel a rival that learns your habits. Every three seconds, an echo repeats your moves. Time a strike so your past self can help you land the next one.</p>
+<div class="stack"><span class="tag">TypeScript</span><span class="tag">Three.js</span><span class="tag">WebGL</span><span class="tag">GLSL</span><span class="tag">Vite</span></div>
+<div class="game-links"><button class="cta" data-chrono-mode="play">Live demo</button><button class="secondary" data-chrono-mode="ai">AI demo</button><a class="secondary" href="https://github.com/akarui-sakib/Chrono-Duel" target="_blank" rel="noopener">GitHub ↗</a></div>
+<p class="game-note">Keyboard to play · AI demo runs automatically</p>
+<details><summary>How I built it</summary>     <p>Implemented an online first-order Markov Chain model that analyzes the player's last 30 actions and dynamically adapts opponent strategies.</p>
      <p class="chrono-detail">Engineered real-time AI telemetry, prediction accuracy visualization, collision debugging and post-match combat analytics.</p>
      <p class="chrono-detail">Created procedural 3D geometry, custom shaders and synthesized sound effects without external game assets.</p>
-     <div class="stack" aria-label="Tech stack"><span class="tag">TypeScript</span><span class="tag">Three.js</span><span class="tag">WebGL</span><span class="tag">GLSL</span><span class="tag">Vite</span><span class="tag">Web Audio API</span></div>
-    </div>
-   </article>
+</details></div>
+</article>
+</div>
    <!-- NEW SOLO PROJECT TEMPLATE: copy the article below, uncomment and customize.
    <article class="solo-card">
     <div>
@@ -360,8 +391,17 @@ const chronoDialog=document.getElementById('chrono-dialog');
 const chronoFrame=document.getElementById('chrono-frame');
 const chronoTitle=document.getElementById('chrono-dialog-title');
 let chronoTrigger=null;
+const videos=[...document.querySelectorAll('.reel video')];
+function pauseClips(except){videos.forEach(v=>{if(v!==except)v.pause()})}
+videos.forEach(v=>{
+ const button=v.nextElementSibling;
+ button.onclick=()=>{button.hidden=true;v.focus();v.play().catch(()=>{if(v.error){button.hidden=false;button.querySelector('span').textContent='Retry video'}})};
+ v.onplay=()=>{button.hidden=true;pauseClips(v)};
+ v.onended=()=>{button.hidden=false};
+});
+chronoDialog.addEventListener('close',()=>pauseClips());
 document.querySelectorAll('[data-chrono-mode]').forEach(button=>button.addEventListener('click',()=>{
- chronoTrigger=button;
+ pauseClips();chronoTrigger=button;
  const bytes=Uint8Array.from(atob(document.getElementById('chrono-game-data').textContent.trim()),c=>c.charCodeAt(0));
  let game=new TextDecoder().decode(bytes);
  const auto=button.dataset.chronoMode==='ai';
