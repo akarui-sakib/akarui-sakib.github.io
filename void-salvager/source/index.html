@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Void Salvager · Orbital Drift</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <canvas id="space"></canvas>
+    <section id="menu">
+      <header>
+        <svg viewBox="0 0 50 40" width="47" fill="#ff793d">
+          <path d="M0 2h11l14 24L39 2h11L29 39h-8Z M17 2h16l-8 14Z" />
+        </svg>
+        ORBITAL <strong>RECOVERY</strong> <small> / &nbsp; DIV. 07</small>
+      </header>
+      <main>
+        <div class="tag"><i></i> SECTOR 01 &nbsp; / &nbsp; VESPER BELT</div>
+        <h1>VOID<br />SALVAGER</h1>
+        <div class="sub">ORBITAL DRIFT</div>
+        <p>Recover cargo. Evade pirates. Ride the shadow.</p>
+        <label class="difficulty"
+          >DIFFICULTY
+          <select id="difficulty" aria-label="Difficulty">
+            <option value="0">CADET</option>
+            <option value="1" selected>VETERAN</option>
+            <option value="2">NEWTONIAN ACE</option>
+          </select></label
+        >
+        <div class="row">
+          <button id="launch">Launch mission <b>››</b></button
+          ><button class="outline" id="guide">Flight manual</button>
+        </div>
+      </main>
+      <footer>
+        <span><em>●</em> SYSTEMS ONLINE</span
+        ><span>VS–07 &nbsp; / &nbsp; INDUSTRIAL TUG</span>
+      </footer>
+    </section>
+    <section id="hud" hidden>
+      <canvas id="markers"></canvas>
+      <div class="panel status">
+        <label>HULL <span id="hp"></span></label
+        ><meter id="hbar" max="100"></meter
+        ><label>FUEL <span id="fp"></span></label
+        ><meter id="fbar" max="100"></meter>
+      </div>
+      <div id="flare" class="panel"></div>
+      <div class="panel bank">
+        <strong id="score"></strong>
+        <div id="count"></div>
+        <div id="combo"></div>
+      </div>
+      <div class="panel nav">
+        <strong id="speed"></strong>
+        <div id="assist"></div>
+        <div id="tools"></div>
+      </div>
+      <div id="hint"></div>
+      <div id="danger"></div>
+      <div id="notice"></div>
+      <button id="computer" class="outline">[ Flight computer ]</button>
+      <pre id="debug" class="panel" hidden></pre>
+    </section>
+    <section id="modal" hidden>
+      <article>
+        <div class="tag"><i></i> ORBITAL RECOVERY &nbsp; / &nbsp; 07</div>
+        <h2 id="title"></h2>
+        <div id="manual">
+          <p>
+            Deliver 5 loads to the green bay, then one more each sector. Each
+            delivery repairs 15% hull and restores 25% fuel. Release a hot core
+            before it reaches 100%.
+          </p>
+          <div class="grid">
+            <b>W / S</b>Thrust / reverse<b>A / D</b>Strafe left / right<b
+              >R / V</b
+            >Ascend / descend<b>Arrows</b>Pitch and yaw<b>Mouse</b>Hold right
+            button and drag<b>Space / Click</b>Grapple within 40 m / release<b
+              >Shift + thrust</b
+            >Boost out of purple wells<b>E</b>EMP · 38 m · costs 10
+            fuel<b>F</b>Flight assist · off earns 1.5×<b>C</b>Chase / orbital
+            camera<b>H / Tab / F1</b>Flight computer<b>Esc</b>Pause / resume
+          </div>
+          <p>
+            Crate +100 &nbsp; · &nbsp; Fragile pod +250 &nbsp; · &nbsp; Fusion
+            core +500<br />Flares arrive every 45–28 s. Match asteroid drift.
+            Follow the blue shelter marker until the HUD confirms shadow. Stay
+            covered for 3 s.
+          </p>
+          <p>
+            Pulse to deflect meteors, stun pirates for 6 s and recover stolen
+            cores. Evade drones before their red jam warning ends.
+          </p>
+          <p>
+            Dock again within 25 s for up to 3× plus a time bonus. Releasing or
+            losing cargo breaks the chain. End your run from pause to view
+            telemetry.
+          </p>
+        </div>
+        <div id="result" hidden>
+          <div id="stats"></div>
+          <canvas id="graph" width="920" height="260"></canvas>
+          <p>
+            <em>━ Speed (m/s)</em> &nbsp;
+            <span style="color: #ff8647">━ PID effort (m/s²)</span>
+          </p>
+        </div>
+        <div class="row">
+          <button id="retire" class="outline" hidden>End run</button
+          ><button id="back"></button
+          ><button id="home" class="outline">Main menu</button>
+        </div>
+      </article>
+    </section>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

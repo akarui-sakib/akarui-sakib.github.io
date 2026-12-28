@@ -1,0 +1,5 @@
+node_modules/
+dist/
+Void-Salvager.html
+*.png
+*.log

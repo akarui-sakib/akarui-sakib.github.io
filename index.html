@@ -187,7 +187,16 @@ footer{background:var(--coffee);color:var(--cream);padding:52px 0 30px}
 .game summary{cursor:pointer;font:bold 14px var(--mono)}
 .game details p{margin-top:12px}
 @media(max-width:970px){.arcade{grid-template-columns:minmax(0,1fr)}.game-copy{padding:20px}.game-label{padding:12px 16px}}
-</style></head>
+</style><style>
+#void-salvager{grid-column:1/-1;scroll-margin-top:90px}
+@media(min-width:971px){
+#void-salvager{display:grid;grid-template-columns:55fr 45fr;align-items:center}
+#void-salvager .game-label{grid-column:1/-1;border-bottom:1px solid var(--light-line)}
+#void-salvager .reel{min-width:0;width:100%}
+#void-salvager h3{font-size:clamp(2rem,3vw,2.65rem)}
+}
+</style>
+</head>
 <body id="top">
 <a class="skip" href="#about">Skip to content</a>
 <header class="site-header">
@@ -318,6 +327,18 @@ footer{background:var(--coffee);color:var(--cream);padding:52px 0 30px}
      <p class="chrono-detail">Engineered real-time AI telemetry, prediction accuracy visualization, collision debugging and post-match combat analytics.</p>
      <p class="chrono-detail">Created procedural 3D geometry, custom shaders and synthesized sound effects without external game assets.</p>
 </details></div>
+</article>
+<article class="game" id="void-salvager">
+<div class="game-label"><span>03 / Orbital salvage</span><span>▶ &nbsp;0:12</span></div>
+<div class="reel">
+<video playsinline controls preload="none" aria-label="Void Salvager gameplay trailer" poster="void-salvager/poster.jpg" src="void-salvager/gameplay.mp4"></video>
+<button type="button" class="preview" aria-label="Watch Void Salvager gameplay"><img src="void-salvager/poster.jpg" alt=""><span>▶ &nbsp; Watch gameplay</span></button>
+</div>
+<div class="game-copy"><h3>Void Salvager: Orbital Drift</h3><p>Fly a salvage tug in zero gravity. Tow a fusion core past pirates, then match a moving asteroid’s shadow to survive a solar flare.</p>
+<div class="stack"><span class="tag">Three.js</span><span class="tag">TypeScript</span><span class="tag">GLSL</span><span class="tag">Web Audio</span></div>
+<div class="game-links"><a class="cta" target="_blank" rel="noopener" href="void-salvager/">Play game ↗</a><a class="secondary" href="https://github.com/akarui-sakib/akarui-sakib.github.io/tree/main/void-salvager" target="_blank" rel="noopener">GitHub ↗</a></div>
+<p class="game-note">Desktop · Keyboard and mouse · WebGL 2</p>
+<details><summary>How I built it</summary><p>I used a spring and damper to model the tow line, so a heavy load can swing the tug off course. The flight computer shows how the autopilot corrects that drift. A ray cast toward the sun determines whether a moving rock shields the ship.</p></details></div>
 </article>
 </div>
    <!-- NEW SOLO PROJECT TEMPLATE: copy the article below, uncomment and customize.
