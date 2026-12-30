@@ -188,12 +188,12 @@ footer{background:var(--coffee);color:var(--cream);padding:52px 0 30px}
 .game details p{margin-top:12px}
 @media(max-width:970px){.arcade{grid-template-columns:minmax(0,1fr)}.game-copy{padding:20px}.game-label{padding:12px 16px}}
 </style><style>
-:is(#void-salvager,#cardicts){grid-column:1/-1;scroll-margin-top:90px}
+:is(#void-salvager,#cardicts,#blade-and-bullet){grid-column:1/-1;scroll-margin-top:90px}
 @media(min-width:971px){
-:is(#void-salvager,#cardicts){display:grid;grid-template-columns:55fr 45fr;align-items:center}
-:is(#void-salvager,#cardicts) .game-label{grid-column:1/-1;border-bottom:1px solid var(--light-line)}
-:is(#void-salvager,#cardicts) .reel{min-width:0;width:100%}
-:is(#void-salvager,#cardicts) h3{font-size:clamp(2rem,3vw,2.65rem)}
+:is(#void-salvager,#cardicts,#blade-and-bullet){display:grid;grid-template-columns:55fr 45fr;align-items:center}
+:is(#void-salvager,#cardicts,#blade-and-bullet) .game-label{grid-column:1/-1;border-bottom:1px solid var(--light-line)}
+:is(#void-salvager,#cardicts,#blade-and-bullet) .reel{min-width:0;width:100%}
+:is(#void-salvager,#cardicts,#blade-and-bullet) h3{font-size:clamp(2rem,3vw,2.65rem)}
 }
 </style>
 </head>
@@ -351,6 +351,18 @@ footer{background:var(--coffee);color:var(--cream);padding:52px 0 30px}
 <div class="game-links"><a class="cta" target="_blank" rel="noopener" href="https://cardicts.onrender.com/">Play game ↗</a><a class="secondary" href="https://github.com/akarui-sakib/CarDicts" target="_blank" rel="noopener">GitHub ↗</a></div>
 <p class="game-note">Mobile &amp; desktop · 1–4 players · <a href="https://github.com/akarui-sakib/CarDicts#how-to-play" target="_blank" rel="noopener">How to play ↗</a></p>
 <details><summary>How I built it</summary><p>I keep the deck on the server and send each browser only its own hand and legal moves. When two players challenge the same opponent, the server queues the requests in order and checks each one again after a swap. Bots can take over a disconnected seat without interrupting the deal.</p></details></div>
+</article>
+<article class="game" id="blade-and-bullet">
+<div class="game-label"><span>05 / Tactical duel</span><span>▶ &nbsp;0:09</span></div>
+<div class="reel">
+<video playsinline controls preload="none" aria-label="Blade and Bullet trailer" poster="blade-and-bullet/poster.jpg" src="blade-and-bullet/trailer.mp4"></video>
+<button type="button" class="preview" aria-label="Watch Blade and Bullet trailer"><img src="blade-and-bullet/poster.jpg" alt=""><span>▶ &nbsp; Watch trailer</span></button>
+</div>
+<div class="game-copy"><h3>Blade &amp; Bullet</h3><p>Bring a katana to a gunfight. Slice a bullet in midair as the Samurai, or keep your distance as the Cowboy and find cover before you reload. First to two rounds wins.</p>
+<div class="stack"><span class="tag">Three.js</span><span class="tag">Node.js</span><span class="tag">WebSockets</span><span class="tag">Web Audio</span></div>
+<div class="game-links"><a class="cta" target="_blank" rel="noopener" href="https://blade-and-bullet.onrender.com/">Play game ↗</a><a class="secondary" href="https://github.com/akarui-sakib/Blade-X-Bullet" target="_blank" rel="noopener">GitHub ↗</a></div>
+<p class="game-note">Mobile &amp; desktop · AI, local &amp; online 1v1 · <a href="https://github.com/akarui-sakib/Blade-X-Bullet#controls" target="_blank" rel="noopener">Controls ↗</a></p>
+<details><summary>How I built it</summary><p>I gave each bullet a flight path so a well-timed sword swing can split it. For online duels, the host runs the fight and sends updates through a WebSocket relay. I also recorded the Samurai’s victory lines and built an offline mode for phones.</p></details></div>
 </article>
 </div>
    <!-- NEW SOLO PROJECT TEMPLATE: copy the article below, uncomment and customize.
