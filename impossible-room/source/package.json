@@ -1,0 +1,16 @@
+{
+  "name": "impossible-room",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && node pack.js"
+  },
+  "dependencies": {
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "prettier": "3.5.3",
+    "vite": "6.4.1"
+  }
+}

@@ -188,12 +188,12 @@ footer{background:var(--coffee);color:var(--cream);padding:52px 0 30px}
 .game details p{margin-top:12px}
 @media(max-width:970px){.arcade{grid-template-columns:minmax(0,1fr)}.game-copy{padding:20px}.game-label{padding:12px 16px}}
 </style><style>
-:is(#void-salvager,#cardicts,#blade-and-bullet){grid-column:1/-1;scroll-margin-top:90px}
+:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room){grid-column:1/-1;scroll-margin-top:90px}
 @media(min-width:971px){
-:is(#void-salvager,#cardicts,#blade-and-bullet){display:grid;grid-template-columns:55fr 45fr;align-items:center}
-:is(#void-salvager,#cardicts,#blade-and-bullet) .game-label{grid-column:1/-1;border-bottom:1px solid var(--light-line)}
-:is(#void-salvager,#cardicts,#blade-and-bullet) .reel{min-width:0;width:100%}
-:is(#void-salvager,#cardicts,#blade-and-bullet) h3{font-size:clamp(2rem,3vw,2.65rem)}
+:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room){display:grid;grid-template-columns:55fr 45fr;align-items:center}
+:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room) .game-label{grid-column:1/-1;border-bottom:1px solid var(--light-line)}
+:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room) .reel{min-width:0;width:100%}
+:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room) h3{font-size:clamp(2rem,3vw,2.65rem)}
 }
 </style>
 </head>
@@ -363,6 +363,18 @@ footer{background:var(--coffee);color:var(--cream);padding:52px 0 30px}
 <div class="game-links"><a class="cta" target="_blank" rel="noopener" href="https://blade-and-bullet.onrender.com/">Play game ↗</a><a class="secondary" href="https://github.com/akarui-sakib/Blade-X-Bullet" target="_blank" rel="noopener">GitHub ↗</a></div>
 <p class="game-note">Mobile &amp; desktop · AI, local &amp; online 1v1 · <a href="https://github.com/akarui-sakib/Blade-X-Bullet#controls" target="_blank" rel="noopener">Controls ↗</a></p>
 <details><summary>How I built it</summary><p>I gave each bullet a flight path so a well-timed sword swing can split it. For online duels, the host runs the fight and sends updates through a WebSocket relay. I also recorded the Samurai’s victory lines and built an offline mode for phones.</p></details></div>
+</article>
+<article class="game" id="impossible-room">
+<div class="game-label"><span>06 / First-person puzzle</span><span>▶ &nbsp;0:12</span></div>
+<div class="reel">
+<video playsinline controls preload="none" aria-label="Escape the Impossible Room trailer" poster="impossible-room/poster.jpg" src="impossible-room/trailer.mp4"></video>
+<button type="button" class="preview" aria-label="Watch Escape the Impossible Room trailer"><img src="impossible-room/poster.jpg" alt=""><span>▶ &nbsp; Watch trailer</span></button>
+</div>
+<div class="game-copy"><h3>Escape the Impossible Room</h3><p>Open the bedroom door and you’re back at the foot of the bed. Step through mirrors, turn a wall into a floor and record a second version of yourself to find a way out.</p>
+<div class="stack"><span class="tag">JavaScript</span><span class="tag">Three.js</span><span class="tag">WebGL 2</span><span class="tag">Web Audio</span></div>
+<div class="game-links"><a class="cta" target="_blank" rel="noopener" href="https://akarui-sakib.github.io/impossible-room/">Play game ↗</a><a class="secondary" href="https://github.com/akarui-sakib/akarui-sakib.github.io/tree/main/impossible-room" target="_blank" rel="noopener">GitHub ↗</a></div>
+<p class="game-note">Desktop · Keyboard and mouse · <a href="https://github.com/akarui-sakib/akarui-sakib.github.io/tree/main/impossible-room#controls" target="_blank" rel="noopener">Controls ↗</a></p>
+<details><summary>How I built it</summary><p>I built the rooms in Three.js and gave each one a different rule. For the recorder puzzle, I sampled the player’s position and direction, then replayed that path as an echo that can hold a switch while the player moves elsewhere.</p></details></div>
 </article>
 </div>
    <article class="solo-card" id="bhandar">
