@@ -188,12 +188,12 @@ footer{background:var(--coffee);color:var(--cream);padding:52px 0 30px}
 .game details p{margin-top:12px}
 @media(max-width:970px){.arcade{grid-template-columns:minmax(0,1fr)}.game-copy{padding:20px}.game-label{padding:12px 16px}}
 </style><style>
-:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room){grid-column:1/-1;scroll-margin-top:90px}
+:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room,#midnight-snack-thief){grid-column:1/-1;scroll-margin-top:90px}
 @media(min-width:971px){
-:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room){display:grid;grid-template-columns:55fr 45fr;align-items:center}
-:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room) .game-label{grid-column:1/-1;border-bottom:1px solid var(--light-line)}
-:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room) .reel{min-width:0;width:100%}
-:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room) h3{font-size:clamp(2rem,3vw,2.65rem)}
+:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room,#midnight-snack-thief){display:grid;grid-template-columns:55fr 45fr;align-items:center}
+:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room,#midnight-snack-thief) .game-label{grid-column:1/-1;border-bottom:1px solid var(--light-line)}
+:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room,#midnight-snack-thief) .reel{min-width:0;width:100%}
+:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room,#midnight-snack-thief) h3{font-size:clamp(2rem,3vw,2.65rem)}
 }
 </style>
 </head>
@@ -375,6 +375,18 @@ footer{background:var(--coffee);color:var(--cream);padding:52px 0 30px}
 <div class="game-links"><a class="cta" target="_blank" rel="noopener" href="https://akarui-sakib.github.io/impossible-room/">Play game ↗</a><a class="secondary" href="https://github.com/akarui-sakib/Escape-The-Impossible" target="_blank" rel="noopener">GitHub ↗</a></div>
 <p class="game-note">Desktop · Keyboard and mouse · <a href="https://github.com/akarui-sakib/Escape-The-Impossible#controls" target="_blank" rel="noopener">Controls ↗</a></p>
 <details><summary>How I built it</summary><p>I built the rooms in Three.js and gave each one a different rule. For the recorder puzzle, I sampled the player’s position and direction, then replayed that path as an echo that can hold a switch while the player moves elsewhere.</p></details></div>
+</article>
+<article class="game" id="midnight-snack-thief">
+<div class="game-label"><span>07 / 3D stealth</span><span>▶ &nbsp;0:12</span></div>
+<div class="reel">
+<video playsinline controls preload="none" aria-label="The Midnight Snack Thief trailer" poster="midnight-snack-thief/poster.jpg" src="midnight-snack-thief/trailer.mp4"></video>
+<button type="button" class="preview" aria-label="Watch The Midnight Snack Thief trailer"><img src="midnight-snack-thief/poster.jpg" alt=""><span>▶ &nbsp; Watch trailer</span></button>
+</div>
+<div class="game-copy"><h3>The Midnight Snack Thief</h3><p>The bowl is empty. Sneak past the sleeping family, steal three snacks and get back to bed before sunrise. Meow to distract the dog, or risk a detour for the salmon.</p>
+<div class="stack"><span class="tag">JavaScript</span><span class="tag">Three.js</span><span class="tag">Vite</span><span class="tag">Web Audio</span></div>
+<div class="game-links"><a class="cta" target="_blank" rel="noopener" href="https://akarui-sakib.github.io/midnight-snack-thief/">Play game ↗</a><a class="secondary" href="https://github.com/akarui-sakib/Midnight-snack-thief" target="_blank" rel="noopener">GitHub ↗</a></div>
+<p class="game-note">Desktop &amp; mobile · Single player · <a href="https://github.com/akarui-sakib/Midnight-snack-thief#controls" target="_blank" rel="noopener">Controls ↗</a></p>
+<details><summary>How I built it</summary><p>I made each sound come from a spot in the house. A meow draws the dog to where you were, so you can slip away while it investigates. I used a grid to route the dog and parents around furniture, and line-of-sight checks to let you hide behind it.</p></details></div>
 </article>
 </div>
    <article class="solo-card" id="bhandar">
