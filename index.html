@@ -188,12 +188,12 @@ footer{background:var(--coffee);color:var(--cream);padding:52px 0 30px}
 .game details p{margin-top:12px}
 @media(max-width:970px){.arcade{grid-template-columns:minmax(0,1fr)}.game-copy{padding:20px}.game-label{padding:12px 16px}}
 </style><style>
-:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room,#midnight-snack-thief,#one-of-them-is-lying){grid-column:1/-1;scroll-margin-top:90px}
+:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room,#midnight-snack-thief,#one-of-them-is-lying,#head-tail){grid-column:1/-1;scroll-margin-top:90px}
 @media(min-width:971px){
-:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room,#midnight-snack-thief,#one-of-them-is-lying){display:grid;grid-template-columns:55fr 45fr;align-items:center}
-:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room,#midnight-snack-thief,#one-of-them-is-lying) .game-label{grid-column:1/-1;border-bottom:1px solid var(--light-line)}
-:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room,#midnight-snack-thief,#one-of-them-is-lying) .reel{min-width:0;width:100%}
-:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room,#midnight-snack-thief,#one-of-them-is-lying) h3{font-size:clamp(2rem,3vw,2.65rem)}
+:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room,#midnight-snack-thief,#one-of-them-is-lying,#head-tail){display:grid;grid-template-columns:55fr 45fr;align-items:center}
+:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room,#midnight-snack-thief,#one-of-them-is-lying,#head-tail) .game-label{grid-column:1/-1;border-bottom:1px solid var(--light-line)}
+:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room,#midnight-snack-thief,#one-of-them-is-lying,#head-tail) .reel{min-width:0;width:100%}
+:is(#void-salvager,#cardicts,#blade-and-bullet,#impossible-room,#midnight-snack-thief,#one-of-them-is-lying,#head-tail) h3{font-size:clamp(2rem,3vw,2.65rem)}
 }
 </style>
 </head>
@@ -408,6 +408,19 @@ footer{background:var(--coffee);color:var(--cream);padding:52px 0 30px}
 <div class="game-links"><a class="cta" target="_blank" rel="noopener" href="https://akarui-sakib.github.io/one-of-them-is-lying/">Play game ↗</a><a class="secondary" href="https://github.com/akarui-sakib/One-of-them-is-lying" target="_blank" rel="noopener">GitHub ↗</a></div>
 <p class="game-note">Desktop &amp; mobile · Solo &amp; local multiplayer · <a href="https://github.com/akarui-sakib/One-of-them-is-lying#controls" target="_blank" rel="noopener">Controls ↗</a></p>
 <details><summary>How I built it</summary><p>I built the investigation board around sets of evidence. A record can look harmless on its own and break an alibi when paired with another. For the generated cases, I wrote a test that reconstructs each suspect’s location from the clues players see and checks that exactly one statement conflicts.</p></details>
+</div>
+</article>
+<article class="game" id="head-tail">
+<div class="game-label"><span>09 / Bangla finger cricket</span><span>▶ &nbsp;0:14</span></div>
+<div class="reel">
+<video playsinline controls preload="none" aria-label="Head-Tail trailer with Bangla dialogue" poster="head-tail/poster.jpg" src="head-tail/trailer.mp4"></video>
+<button type="button" class="preview" aria-label="Watch the Head-Tail trailer"><img src="head-tail/poster.jpg" alt=""><span>▶ &nbsp; Watch trailer</span></button>
+</div>
+<div class="game-copy"><h3>Head-Tail <span lang="bn">· হ্যাড–টেইল</span></h3><p>A game of finger cricket under the school bench. Pick your runs, read the other hand and try to beat an opponent who learns your patterns. In finger mode, even two matching scores can leave you safe.</p>
+<div class="stack"><span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">Web Audio</span><span class="tag">Node.js</span><span class="tag">SQLite</span></div>
+<div class="game-links"><a class="cta" target="_blank" rel="noopener" href="https://akarui-sakib.github.io/head-tail/">Play solo ↗</a><a class="secondary" href="https://github.com/akarui-sakib/Head-Tail" target="_blank" rel="noopener">GitHub ↗</a></div>
+<p class="game-note">Mobile &amp; desktop · Bangla voices · <a href="https://github.com/akarui-sakib/Head-Tail#how-to-play" target="_blank" rel="noopener">How to play ↗</a></p>
+<details><summary>How I built it</summary><p>I anchored each hand pose at the wrist so the fingers open without the arm jumping. The computer reads completed turns to spot repeating sequences. In online matches, a Node.js server keeps both picks hidden until the second player commits.</p></details>
 </div>
 </article>
 </div>
