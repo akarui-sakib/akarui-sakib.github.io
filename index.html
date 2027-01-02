@@ -283,6 +283,33 @@ footer{background:var(--coffee);color:var(--cream);padding:52px 0 30px}
  <div class="wrap">
   <div class="section-head"><h2 id="projects-title">Projects &amp; builds.</h2><span class="small">From ideas to working code.</span></div>
   <div class="solo-grid">
+   <article class="solo-card" id="zelvo">
+    <div>
+     <p class="project-type">Featured / Solo project</p>
+     <h3>Zelvo</h3>
+     <p>I built a digital notebook for switching between handwritten-style notes, sketches and voice dictation. Speak in Bangla and Zelvo writes in Banglish. A custom cursor glides across the ruled paper as you type.</p>
+     <div class="stack"><a class="cta" href="https://zelvo-notes-7hv3.aka-rui-2847.chatgpt.site/" target="_blank" rel="noopener">Open Zelvo ↗</a><a class="secondary" href="https://github.com/akarui-sakib/Zelvo" target="_blank" rel="noopener">View code ↗</a></div>
+    </div>
+    <a href="https://zelvo-notes-7hv3.aka-rui-2847.chatgpt.site/" target="_blank" rel="noopener" aria-label="Open Zelvo notebook" style="display:block;align-self:center;min-width:0">
+     <video muted playsinline loop preload="none" width="768" height="432" poster="/zelvo/start.webp" aria-label="Zelvo start screen with two cats beside a moonlit lake" style="display:block;width:100%;height:auto;border-radius:8px"><source src="/zelvo/start.mp4" type="video/mp4"></video>
+    </a>
+    <script>
+     (() => {
+      const lake = document.querySelector('#zelvo video');
+      const motion = matchMedia('(prefers-reduced-motion: reduce)');
+      let visible = false;
+      const update = () => {
+       if (visible && !motion.matches && !document.hidden) lake.play().catch(() => {});
+       else lake.pause();
+      };
+      if ('IntersectionObserver' in window) {
+       new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; update(); }).observe(lake);
+       motion.addEventListener?.('change', update);
+       document.addEventListener('visibilitychange', update);
+      }
+     })();
+    </script>
+   </article>
    <article class="solo-card" id="nextivo">
     <div>
      <p class="project-type">Featured / Solo project</p>
